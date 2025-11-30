@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AccountingSniffer - Design Mockup</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
+    <link rel="stylesheet" href="mockup-style.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <ul class="header-left">
+                <li class="logo">
+                    <img src=".claude/resources/Axway_logo_vert_clr_rgb.png" alt="Axway Logo" class="logo-icon">
+                </li>
+                <li>
+                    <h1 class="logo-text">AccountingSniffer</h1>
+                </li>
+            </ul>
+
+            <ul class="header-center">
+                <li class="folder-dropdown">
+                    <button class="dropdown-btn">
+                        Folder
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                </li>
+                <li style="flex: 1;">
+                    <div class="search-container">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search">
+                    </div>
+                </li>
+            </ul>
+
+            <ul class="header-right">
+                <li>
+                    <button class="btn-icon btn-robot">
+                        <i class="fa-solid fa-robot"></i>
+                    </button>
+                </li>
+                <li class="config-dropdown">
+                    <button class="dropdown-btn">
+                        Default
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                </li>
+                <li>
+                    <div class="user-menu">
+                        <div class="user-avatar">FR</div>
+                        <div class="user-info">
+                            <div class="user-welcome">Welcome</div>
+                            <div class="user-name">
+                                <span>fra</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </header>
+
+        <!-- Main Layout -->
+        <div class="main-layout">
+            <!-- Primary Sidebar -->
+            <aside class="sidebar-primary">
+                <nav class="sidebar-nav">
+                    <div class="nav-item" data-tooltip-name="Home" data-tooltip-desc="Return to main dashboard">
+                        <i class="fa-solid fa-house nav-item-icon"></i>
+                        <span>Home</span>
+                    </div>
+                    <div class="nav-item" data-tooltip-name="Design" data-tooltip-desc="Design and configure accounting rules">
+                        <i class="fa-solid fa-pen-ruler nav-item-icon"></i>
+                        <span>Design</span>
+                    </div>
+                    <div class="nav-item active" data-tooltip-name="Sniffer" data-tooltip-desc="Analyze and reverse-engineer accounting interfaces">
+                        <i class="fa-solid fa-magnifying-glass-chart nav-item-icon"></i>
+                        <span>Sniffer</span>
+                    </div>
+                    <div class="nav-item" data-tooltip-name="Tasks" data-tooltip-desc="Manage tasks and workflows">
+                        <i class="fa-solid fa-list-check nav-item-icon"></i>
+                        <span>Tasks</span>
+                    </div>
+                    <div class="nav-item" data-tooltip-name="Configurations" data-tooltip-desc="System and project configurations">
+                        <i class="fa-solid fa-gear nav-item-icon"></i>
+                        <span>Configurations</span>
+                    </div>
+                    <div class="nav-item" data-tooltip-name="Documents" data-tooltip-desc="Access project documentation">
+                        <i class="fa-solid fa-file-lines nav-item-icon"></i>
+                        <span>Documents</span>
+                    </div>
+                    <div class="nav-item" data-tooltip-name="Documents Reports" data-tooltip-desc="Generate and view documentation reports">
+                        <i class="fa-solid fa-chart-bar nav-item-icon"></i>
+                        <span>Documents Reports</span>
+                    </div>
+                    <div class="nav-item" data-tooltip-name="Administration" data-tooltip-desc="System administration and settings">
+                        <i class="fa-solid fa-screwdriver-wrench nav-item-icon"></i>
+                        <span>Administration</span>
+                    </div>
+                    <div class="nav-item" data-tooltip-name="Access" data-tooltip-desc="Manage user access and permissions">
+                        <i class="fa-solid fa-users nav-item-icon"></i>
+                        <span>Access</span>
+                    </div>
+                </nav>
+                <button class="sidebar-toggle expanded" type="button"></button>
+            </aside>
+
+            <!-- Secondary Sidebar (Sniffer Menu) -->
+            <aside class="sidebar-secondary sidebar-sniffer">
+                <nav class="sidebar-nav">
+                    <!-- Dashboard -->
+                    <div class="nav-item" data-tooltip-name="Dashboard" data-tooltip-desc="View interface dashboard and metrics">
+                        <i class="fa-solid fa-gauge-high nav-item-icon"></i>
+                        <span>Dashboard</span>
+                    </div>
+
+                    <!-- Interface with submenu -->
+                    <div class="nav-item has-submenu active" data-tooltip-name="Interface" data-tooltip-desc="Manage accounting interface definitions">
+                        <i class="fa-solid fa-diagram-project nav-item-icon"></i>
+                        <i class="fa-solid fa-caret-down submenu-caret"></i>
+                        <span>Interface</span>
+                    </div>
+                    <div class="submenu-items expanded">
+                        <div class="nav-item submenu-item active" data-tooltip-name="Description" data-tooltip-desc="View and edit interface general information">
+                            <i class="fa-solid fa-file-lines nav-item-icon"></i>
+                            <span>Description</span>
+                        </div>
+                        <div class="nav-item submenu-item" data-tooltip-name="Discovery" data-tooltip-desc="Import data and start setting interface settings">
+                            <i class="fa-solid fa-microscope nav-item-icon"></i>
+                            <span>Discovery</span>
+                        </div>
+                        <div class="nav-item submenu-item" data-tooltip-name="Session" data-tooltip-desc="Manage processing sessions for this interface">
+                            <i class="fa-solid fa-clock nav-item-icon"></i>
+                            <span>Session</span>
+                        </div>
+                        <div class="nav-item submenu-item" data-tooltip-name="Dataset" data-tooltip-desc="Browse and analyze interface datasets">
+                            <i class="fa-solid fa-database nav-item-icon"></i>
+                            <span>Dataset</span>
+                        </div>
+                    </div>
+
+                    <!-- Reference Dataset -->
+                    <div class="nav-item" data-tooltip-name="Reference Dataset" data-tooltip-desc="Manage reference data and lookup tables">
+                        <i class="fa-solid fa-book-bookmark nav-item-icon"></i>
+                        <span>Reference Dataset</span>
+                    </div>
+
+                    <!-- Accounting Patterns -->
+                    <div class="nav-item" data-tooltip-name="Accounting Patterns" data-tooltip-desc="View extracted accounting patterns and rules">
+                        <i class="fa-solid fa-file-invoice nav-item-icon"></i>
+                        <span>Accounting Patterns</span>
+                    </div>
+
+                    <!-- Knowledge Base with submenu -->
+                    <div class="nav-item has-submenu" data-tooltip-name="Knowledge Base" data-tooltip-desc="Access documentation and knowledge articles">
+                        <i class="fa-solid fa-brain nav-item-icon"></i>
+                        <i class="fa-solid fa-caret-right submenu-caret"></i>
+                        <span>Knowledge Base</span>
+                    </div>
+                    <div class="submenu-items">
+                        <div class="nav-item submenu-item" data-tooltip-name="Accounting Internal Policy" data-tooltip-desc="Internal accounting policies and procedures">
+                            <i class="fa-solid fa-book nav-item-icon"></i>
+                            <span>Accounting Internal Policy</span>
+                        </div>
+                        <div class="nav-item submenu-item" data-tooltip-name="Internal Account Plan" data-tooltip-desc="Chart of accounts and account structure">
+                            <i class="fa-solid fa-list-ol nav-item-icon"></i>
+                            <span>Internal Account Plan</span>
+                        </div>
+                        <div class="nav-item submenu-item" data-tooltip-name="Applicable Norms" data-tooltip-desc="Accounting standards and regulations">
+                            <i class="fa-solid fa-scale-balanced nav-item-icon"></i>
+                            <span>Applicable Norms</span>
+                        </div>
+                        <div class="nav-item submenu-item" data-tooltip-name="Business Documents" data-tooltip-desc="Business documentation and references">
+                            <i class="fa-solid fa-file-lines nav-item-icon"></i>
+                            <span>Business Documents</span>
+                        </div>
+                        <div class="nav-item submenu-item" data-tooltip-name="AI Assistant" data-tooltip-desc="AI-powered knowledge base assistant">
+                            <i class="fa-solid fa-robot nav-item-icon"></i>
+                            <span>AI Assistant</span>
+                        </div>
+                    </div>
+
+                    <!-- Settings with submenu -->
+                    <div class="nav-item has-submenu" data-tooltip-name="Settings" data-tooltip-desc="Configure interface settings and parameters">
+                        <i class="fa-solid fa-gear nav-item-icon"></i>
+                        <i class="fa-solid fa-caret-right submenu-caret"></i>
+                        <span>Settings</span>
+                    </div>
+                    <div class="submenu-items">
+                        <div class="nav-item submenu-item" data-tooltip-name="Data Structure" data-tooltip-desc="Define file layouts and data schemas">
+                            <i class="fa-solid fa-sitemap nav-item-icon"></i>
+                            <span>Data Structure</span>
+                        </div>
+                        <div class="nav-item submenu-item" data-tooltip-name="Key Concepts" data-tooltip-desc="Configure business data identifiers">
+                            <i class="fa-solid fa-lightbulb nav-item-icon"></i>
+                            <span>Key Concepts</span>
+                        </div>
+                        <div class="nav-item submenu-item" data-tooltip-name="Accounting Key" data-tooltip-desc="Define GL account segment structures">
+                            <i class="fa-solid fa-key nav-item-icon"></i>
+                            <span>Accounting Key</span>
+                        </div>
+                        <div class="nav-item submenu-item" data-tooltip-name="Sampling Key" data-tooltip-desc="Configure data sampling and deduplication">
+                            <i class="fa-solid fa-filter nav-item-icon"></i>
+                            <span>Sampling Key</span>
+                        </div>
+                        <div class="nav-item submenu-item" data-tooltip-name="Matching Key" data-tooltip-desc="Define record matching rules">
+                            <i class="fa-solid fa-link nav-item-icon"></i>
+                            <span>Matching Key</span>
+                        </div>
+                        <div class="nav-item submenu-item" data-tooltip-name="Formula Field" data-tooltip-desc="Create computed and lookup fields">
+                            <i class="fa-solid fa-calculator nav-item-icon"></i>
+                            <span>Formula Field</span>
+                        </div>
+                        <div class="nav-item submenu-item" data-tooltip-name="Free Field" data-tooltip-desc="Define custom text and value fields">
+                            <i class="fa-solid fa-text-width nav-item-icon"></i>
+                            <span>Free Field</span>
+                        </div>
+                        <div class="nav-item submenu-item" data-tooltip-name="Pattern Template" data-tooltip-desc="Configure accounting pattern extraction templates">
+                            <i class="fa-solid fa-bezier-curve nav-item-icon"></i>
+                            <span>Pattern Template</span>
+                        </div>
+                        <div class="nav-item submenu-item" data-tooltip-name="Applications" data-tooltip-desc="Manage business and financial applications">
+                            <i class="fa-solid fa-laptop-code nav-item-icon"></i>
+                            <span>Applications</span>
+                        </div>
+                        <div class="nav-item submenu-item" data-tooltip-name="Repositories" data-tooltip-desc="Manage reference datasets and master data">
+                            <i class="fa-solid fa-database nav-item-icon"></i>
+                            <span>Repositories</span>
+                        </div>
+                        <div class="nav-item submenu-item" data-tooltip-name="General Settings" data-tooltip-desc="Configure general interface settings">
+                            <i class="fa-solid fa-sliders nav-item-icon"></i>
+                            <span>General Settings</span>
+                        </div>
+                    </div>
+                </nav>
+                <button class="sidebar-toggle expanded" type="button"></button>
+            </aside>
+
+            <!-- Secondary Sidebar (Design Menu) -->
+            <aside class="sidebar-secondary sidebar-design" style="display: none;">
+                <nav class="sidebar-nav">
+                    <!-- Folders -->
+                    <div class="nav-item" data-tooltip-name="Folders" data-tooltip-desc="Manage project folders and organization">
+                        <i class="fa-solid fa-folder nav-item-icon"></i>
+                        <span>Folders</span>
+                    </div>
+
+                    <!-- Deployment package -->
+                    <div class="nav-item" data-tooltip-name="Deployment package" data-tooltip-desc="Create and manage deployment packages">
+                        <i class="fa-solid fa-box-archive nav-item-icon"></i>
+                        <span>Deployment package</span>
+                    </div>
+
+                    <!-- Properties -->
+                    <div class="nav-item" data-tooltip-name="Properties" data-tooltip-desc="Configure object properties">
+                        <i class="fa-solid fa-code nav-item-icon"></i>
+                        <span>Properties</span>
+                    </div>
+
+                    <!-- Lines -->
+                    <div class="nav-item" data-tooltip-name="Lines" data-tooltip-desc="Manage data lines and connections">
+                        <i class="fa-solid fa-minus nav-item-icon"></i>
+                        <span>Lines</span>
+                    </div>
+
+                    <!-- Formats -->
+                    <div class="nav-item" data-tooltip-name="Formats" data-tooltip-desc="Define data formats and structures">
+                        <i class="fa-solid fa-pen-to-square nav-item-icon"></i>
+                        <span>Formats</span>
+                    </div>
+
+                    <!-- Dictionaries -->
+                    <div class="nav-item" data-tooltip-name="Dictionaries" data-tooltip-desc="Manage data dictionaries and mappings">
+                        <i class="fa-solid fa-book-open nav-item-icon"></i>
+                        <span>Dictionaries</span>
+                    </div>
+
+                    <!-- Data transformation -->
+                    <div class="nav-item has-submenu" data-tooltip-name="Data transformation" data-tooltip-desc="Transform and manipulate data">
+                        <i class="fa-solid fa-shuffle nav-item-icon"></i>
+                        <i class="fa-solid fa-caret-right submenu-caret"></i>
+                        <span>Data transformation</span>
+                    </div>
+                    <div class="submenu-items">
+                        <!-- Add submenu items here if needed -->
+                    </div>
+
+                    <!-- Data quality -->
+                    <div class="nav-item has-submenu" data-tooltip-name="Data quality" data-tooltip-desc="Ensure data quality and validation">
+                        <i class="fa-solid fa-clipboard-check nav-item-icon"></i>
+                        <i class="fa-solid fa-caret-right submenu-caret"></i>
+                        <span>Data quality</span>
+                    </div>
+                    <div class="submenu-items">
+                        <!-- Add submenu items here if needed -->
+                    </div>
+
+                    <!-- Data storage -->
+                    <div class="nav-item has-submenu" data-tooltip-name="Data storage" data-tooltip-desc="Configure data storage and persistence">
+                        <i class="fa-solid fa-hard-drive nav-item-icon"></i>
+                        <i class="fa-solid fa-caret-right submenu-caret"></i>
+                        <span>Data storage</span>
+                    </div>
+                    <div class="submenu-items">
+                        <!-- Add submenu items here if needed -->
+                    </div>
+
+                    <!-- Data interaction with submenu -->
+                    <div class="nav-item has-submenu active" data-tooltip-name="Data interaction" data-tooltip-desc="Configure data interactions and flows">
+                        <i class="fa-solid fa-arrows-turn-to-dots nav-item-icon"></i>
+                        <i class="fa-solid fa-caret-down submenu-caret"></i>
+                        <span>Data interaction</span>
+                    </div>
+                    <div class="submenu-items expanded">
+                        <div class="nav-item submenu-item" data-tooltip-name="Libraries" data-tooltip-desc="Manage code libraries and dependencies">
+                            <i class="fa-solid fa-book-bookmark nav-item-icon"></i>
+                            <span>Libraries</span>
+                        </div>
+                        <div class="nav-item submenu-item" data-tooltip-name="Rules" data-tooltip-desc="Define business rules and logic">
+                            <i class="fa-solid fa-gavel nav-item-icon"></i>
+                            <span>Rules</span>
+                        </div>
+                        <div class="nav-item submenu-item" data-tooltip-name="Functions" data-tooltip-desc="Create and manage functions">
+                            <i class="fa-solid fa-function nav-item-icon"></i>
+                            <span>Functions</span>
+                        </div>
+                        <div class="nav-item submenu-item" data-tooltip-name="Listeners" data-tooltip-desc="Configure event listeners and triggers">
+                            <i class="fa-solid fa-bell nav-item-icon"></i>
+                            <span>Listeners</span>
+                        </div>
+                        <div class="nav-item submenu-item" data-tooltip-name="Interaction Builder" data-tooltip-desc="Build and design data interactions visually">
+                            <i class="fa-solid fa-diagram-project nav-item-icon"></i>
+                            <span>Interaction Builder</span>
+                        </div>
+                    </div>
+                </nav>
+                <button class="sidebar-toggle expanded" type="button"></button>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Entity List Panel -->
+                <div class="entity-list-panel">
+                    <!-- Toolbar -->
+                    <div class="toolbar">
+                        <button class="btn-icon toolbar-btn">
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                        <button class="btn-icon toolbar-btn">
+                            <i class="fa-solid fa-plus"></i>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <button class="btn-icon toolbar-btn">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                        <button class="btn-icon toolbar-btn">
+                            <i class="fa-solid fa-arrow-down-wide-short"></i>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <button class="btn-icon toolbar-btn">
+                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                        </button>
+                    </div>
+
+                    <!-- Entity List Content -->
+                    <div class="entity-list-content">
+                        <div class="list-item active">
+                            <div class="list-item-details">
+                                <div class="list-item-title">
+                                    <i class="fa-solid fa-file-lines list-item-icon"></i>
+                                    AP_SAP
+                                </div>
+                                <div class="list-item-subtitle">ACCOUNTS PAYABLE INTERFACE TO SAP ECC6</div>
+                            </div>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-item-details">
+                                <div class="list-item-title">
+                                    <i class="fa-solid fa-file-lines list-item-icon"></i>
+                                    AR_SAP
+                                </div>
+                                <div class="list-item-subtitle">ACCOUNTS RECEIVABLE INTERFACE TO SAP</div>
+                            </div>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-item-details">
+                                <div class="list-item-title">
+                                    <i class="fa-solid fa-file-lines list-item-icon"></i>
+                                    INV_SAP
+                                </div>
+                                <div class="list-item-subtitle">INVOICE INTERFACE TO SAP ECC6</div>
+                            </div>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-item-details">
+                                <div class="list-item-title">
+                                    <i class="fa-solid fa-file-lines list-item-icon"></i>
+                                    PAYROLL_ADP
+                                </div>
+                                <div class="list-item-subtitle">HR PAYROLL INTERFACE</div>
+                            </div>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-item-details">
+                                <div class="list-item-title">
+                                    <i class="fa-solid fa-file-lines list-item-icon"></i>
+                                    PO_SAP
+                                </div>
+                                <div class="list-item-subtitle">PURCHASE ORDER INTERFACE TO SAP ECC6</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <span class="pagination-total">Total : 0</span>
+                        <div class="pagination-controls">
+                            <select class="pagination-select">
+                                <option>100</option>
+                                <option>50</option>
+                                <option>25</option>
+                            </select>
+                            <button class="pagination-btn" disabled>
+                                <i class="fa-solid fa-angles-left"></i>
+                            </button>
+                            <button class="pagination-btn" disabled>
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <input type="text" class="pagination-input" value="1" readonly>
+                            <span class="pagination-of">of</span>
+                            <span class="pagination-total-pages">1</span>
+                            <button class="pagination-btn" disabled>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                            <button class="pagination-btn" disabled>
+                                <i class="fa-solid fa-angles-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workbench Panel -->
+                <div class="workbench-panel">
+                    <!-- Entity Detail View -->
+                    <div class="entity-detail">
+                        <!-- Detail Header -->
+                        <div class="detail-header">
+                            <div class="detail-title">
+                                <i class="fa-solid fa-file-lines detail-icon"></i>
+                                <span>AP_SAP</span>
+                            </div>
+                            <div class="detail-actions">
+                                <button class="btn-text-edit">Edit</button>
+                                <button class="btn-icon-header">
+                                    <i class="fa-solid fa-expand"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tab Navigation -->
+                        <div class="tab-navigation">
+                            <button class="tab-btn active" data-tab="general">General</button>
+                            <button class="tab-btn" data-tab="documents">Documents</button>
+                            <button class="tab-btn" data-tab="notes">Notes</button>
+                            <button class="tab-btn" data-tab="revisions">Revisions</button>
+                        </div>
+
+                        <!-- Tab Content - General -->
+                        <div class="tab-content tab-content-general active">
+                            <!-- Identification Section -->
+                            <div class="detail-section">
+                                <div class="section-header">
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                    <span>Identification</span>
+                                </div>
+                                <div class="section-content">
+                                    <div class="form-grid">
+                                        <label class="required">Name</label>
+                                        <span class="field-value">AP_SAP</span>
+
+                                        <label>Version</label>
+                                        <span class="field-value">1.0</span>
+
+                                        <label>Label</label>
+                                        <span class="field-value">Accounts Payable Interface to SAP ECC6</span>
+
+                                        <label class="required">Folder</label>
+                                        <span class="field-value field-link">GetStarted</span>
+
+                                        <label>View name</label>
+                                        <span class="field-value">d6c279b65fe79e3912a4579cefb565</span>
+
+                                        <label>Dictionaries</label>
+                                        <span class="field-value"></span>
+
+                                        <label>Validity period</label>
+                                        <span class="field-value"></span>
+
+                                        <label>Trigram</label>
+                                        <span class="field-value"></span>
+
+                                        <label>Description</label>
+                                        <span class="field-value">Interface for transferring accounts payable transactions from the business application to SAP ECC6 financial system. Handles vendor invoices, credit memos, and payment processing.</span>
+
+                                        <label>Creation Date</label>
+                                        <span class="field-value">05/26/2025 16:16:18</span>
+
+                                        <label>Creation User</label>
+                                        <span class="field-value">a</span>
+
+                                        <label>Modification Date</label>
+                                        <span class="field-value"></span>
+
+                                        <label>Modification User</label>
+                                        <span class="field-value"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tags Section -->
+                            <div class="detail-section">
+                                <div class="section-header">
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                    <span>Tags</span>
+                                </div>
+                                <div class="section-content">
+                                    <div class="form-grid">
+                                        <label>Tags</label>
+                                        <span class="field-value"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Links Section -->
+                            <div class="detail-section">
+                                <div class="section-header">
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                    <span>Links</span>
+                                </div>
+                                <div class="section-content">
+                                    <div class="form-grid">
+                                        <label>Links</label>
+                                        <div class="field-value">
+                                            <button class="btn-add-link">
+                                                <i class="fa-solid fa-plus-circle"></i>
+                                                Add link
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab Content - Notes -->
+                        <div class="tab-content tab-content-notes">
+                            <!-- Table in read-only mode by default -->
+                            <div class="notes-table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="cell-number">#</th>
+                                            <th>Date</th>
+                                            <th>User</th>
+                                            <th>Type</th>
+                                            <th style="width: 50%;">Note</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="cell-number">1</td>
+                                            <td>11/02/2025 10:30</td>
+                                            <td>fra</td>
+                                            <td class="cell-non-editable">INFO</td>
+                                            <td>Initial interface configuration completed</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="cell-number">2</td>
+                                            <td>11/02/2025 14:15</td>
+                                            <td>fra</td>
+                                            <td class="cell-non-editable">UPDATE</td>
+                                            <td>Modified mapping rules for AP transactions</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="cell-number">3</td>
+                                            <td>11/02/2025 16:45</td>
+                                            <td>admin</td>
+                                            <td class="cell-non-editable">WARNING</td>
+                                            <td>Review required for vendor master data synchronization</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Tab Content - Documents -->
+                        <div class="tab-content tab-content-documents">
+                            <div class="documents-container">
+                                <!-- File Upload Drop Zone -->
+                                <div class="file-drop-zone" id="fileDropZone">
+                                    <div class="drop-zone-content">
+                                        <i class="fa-solid fa-cloud-arrow-up drop-zone-icon"></i>
+                                        <h3 class="drop-zone-title">Drop your files here</h3>
+                                        <p class="drop-zone-subtitle">or click to browse</p>
+                                        <input type="file" id="fileInput" multiple hidden>
+                                        <button class="btn-browse" id="browseBtn">
+                                            <i class="fa-solid fa-folder-open"></i>
+                                            Browse Files
+                                        </button>
+                                        <p class="drop-zone-hint">Supported formats: PDF, DOC, DOCX, XLS, XLSX, TXT, MD</p>
+                                    </div>
+                                </div>
+
+                                <!-- File List -->
+                                <div class="file-list" id="fileList" style="display: none;">
+                                    <div class="file-list-header">
+                                        <h4>Uploaded Files</h4>
+                                        <button class="btn-clear-files" id="clearFilesBtn">
+                                            <i class="fa-solid fa-trash"></i>
+                                            Clear All
+                                        </button>
+                                    </div>
+                                    <div class="file-items" id="fileItems">
+                                        <!-- Files will be added here dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab Content - Revisions -->
+                        <div class="tab-content tab-content-revisions">
+                            <p style="padding: 20px; color: #666;">No revision history available.</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Tooltip functionality
+        (function() {
+            // Create tooltip element
+            const tooltip = document.createElement('div');
+            tooltip.className = 'nav-tooltip';
+            document.body.appendChild(tooltip);
+
+            // Get all nav items with tooltips
+            const navItems = document.querySelectorAll('.sidebar-primary .nav-item, .sidebar-secondary .nav-item');
+
+            let tooltipTimeout = null;
+
+            navItems.forEach(item => {
+                item.addEventListener('mouseenter', function(e) {
+                    const tooltipName = this.getAttribute('data-tooltip-name');
+                    const tooltipDesc = this.getAttribute('data-tooltip-desc');
+
+                    if (!tooltipName || !tooltipDesc) return;
+
+                    // Clear any existing timeout
+                    if (tooltipTimeout) {
+                        clearTimeout(tooltipTimeout);
+                    }
+
+                    // Check if sidebar is collapsed
+                    const sidebar = this.closest('.sidebar-primary, .sidebar-secondary');
+                    const isCollapsed = sidebar.classList.contains('collapsed');
+
+                    // Set tooltip content based on collapsed state
+                    if (isCollapsed) {
+                        // Collapsed: show name + description
+                        tooltip.textContent = tooltipName + ' - ' + tooltipDesc;
+                    } else {
+                        // Expanded: show description only
+                        tooltip.textContent = tooltipDesc;
+                    }
+
+                    // Show tooltip after 1 second delay
+                    tooltipTimeout = setTimeout(function() {
+                        tooltip.classList.add('visible');
+                    }, 1000);
+                });
+
+                item.addEventListener('mousemove', function(e) {
+                    // Position tooltip at mouse cursor with offset
+                    tooltip.style.left = (e.clientX + 15) + 'px';
+                    tooltip.style.top = (e.clientY + 10) + 'px';
+                });
+
+                item.addEventListener('mouseleave', function() {
+                    // Clear timeout and hide tooltip
+                    if (tooltipTimeout) {
+                        clearTimeout(tooltipTimeout);
+                        tooltipTimeout = null;
+                    }
+                    tooltip.classList.remove('visible');
+                });
+            });
+        })();
+
+        // Sidebar fold/unfold functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Primary sidebar toggle
+            const primarySidebar = document.querySelector('.sidebar-primary');
+            const primaryToggle = primarySidebar.querySelector('.sidebar-toggle');
+
+            // Handle switching between Design and Sniffer secondary sidebars
+            const designNavItem = document.querySelector('.sidebar-primary .nav-item[data-tooltip-name="Design"]');
+            const snifferNavItem = document.querySelector('.sidebar-primary .nav-item[data-tooltip-name="Sniffer"]');
+            const designSecondary = document.querySelector('.sidebar-design');
+            const snifferSecondary = document.querySelector('.sidebar-sniffer');
+            const primaryNavItems = document.querySelectorAll('.sidebar-primary .nav-item');
+            const appTitle = document.querySelector('.logo-text');
+
+            // Function to switch secondary sidebar and update app name
+            function switchSecondarySidebar(showDesign) {
+                if (showDesign) {
+                    designSecondary.style.display = 'flex';
+                    snifferSecondary.style.display = 'none';
+                    appTitle.textContent = 'Studio';
+                } else {
+                    designSecondary.style.display = 'none';
+                    snifferSecondary.style.display = 'flex';
+                    appTitle.textContent = 'AccountingSniffer';
+                }
+            }
+
+            // Add click handlers to primary sidebar items
+            if (designNavItem) {
+                designNavItem.addEventListener('click', function() {
+                    // Remove active from all primary nav items
+                    primaryNavItems.forEach(item => item.classList.remove('active'));
+                    // Add active to Design
+                    this.classList.add('active');
+                    // Switch to Design secondary sidebar
+                    switchSecondarySidebar(true);
+                });
+            }
+
+            if (snifferNavItem) {
+                snifferNavItem.addEventListener('click', function() {
+                    // Remove active from all primary nav items
+                    primaryNavItems.forEach(item => item.classList.remove('active'));
+                    // Add active to Sniffer
+                    this.classList.add('active');
+                    // Switch to Sniffer secondary sidebar
+                    switchSecondarySidebar(false);
+                });
+            }
+
+            // Other primary nav items should hide secondary sidebar
+            primaryNavItems.forEach(item => {
+                const tooltipName = item.getAttribute('data-tooltip-name');
+                if (tooltipName !== 'Design' && tooltipName !== 'Sniffer') {
+                    item.addEventListener('click', function() {
+                        primaryNavItems.forEach(nav => nav.classList.remove('active'));
+                        this.classList.add('active');
+                        // Hide both secondary sidebars
+                        designSecondary.style.display = 'none';
+                        snifferSecondary.style.display = 'none';
+                    });
+                }
+            });
+
+            primaryToggle.addEventListener('click', function() {
+                primarySidebar.classList.toggle('collapsed');
+                this.classList.toggle('expanded');
+            });
+
+            // Secondary sidebar toggles (for both Design and Sniffer)
+            const secondarySidebars = document.querySelectorAll('.sidebar-secondary');
+            secondarySidebars.forEach(sidebar => {
+                const toggle = sidebar.querySelector('.sidebar-toggle');
+                if (toggle) {
+                    toggle.addEventListener('click', function() {
+                        sidebar.classList.toggle('collapsed');
+                        this.classList.toggle('expanded');
+                    });
+                }
+            });
+
+            // Menu activation and submenu toggle functionality
+            const allSecondaryNavItems = document.querySelectorAll('.sidebar-secondary .nav-item');
+            const submenuParents = document.querySelectorAll('.nav-item.has-submenu');
+
+            // Handle parent menu items with submenus
+            submenuParents.forEach(parent => {
+                parent.addEventListener('click', function(e) {
+                    e.stopPropagation();
+
+                    // Remove active class from all nav items in secondary sidebar
+                    allSecondaryNavItems.forEach(item => item.classList.remove('active'));
+
+                    // Add active class to clicked parent
+                    this.classList.add('active');
+
+                    // Find the next sibling submenu-items
+                    const submenuItems = this.nextElementSibling;
+                    const caretIcon = this.querySelector('.submenu-caret');
+
+                    if (submenuItems && submenuItems.classList.contains('submenu-items')) {
+                        // Toggle expanded state
+                        const isExpanded = submenuItems.classList.contains('expanded');
+
+                        if (isExpanded) {
+                            // Collapse
+                            submenuItems.classList.remove('expanded');
+                            caretIcon.classList.remove('fa-caret-down');
+                            caretIcon.classList.add('fa-caret-right');
+                        } else {
+                            // Collapse all other submenus
+                            document.querySelectorAll('.submenu-items.expanded').forEach(item => {
+                                item.classList.remove('expanded');
+                                const parentCaret = item.previousElementSibling.querySelector('.submenu-caret');
+                                if (parentCaret) {
+                                    parentCaret.classList.remove('fa-caret-down');
+                                    parentCaret.classList.add('fa-caret-right');
+                                }
+                            });
+
+                            // Expand this submenu
+                            submenuItems.classList.add('expanded');
+                            caretIcon.classList.remove('fa-caret-right');
+                            caretIcon.classList.add('fa-caret-down');
+                        }
+                    }
+                });
+            });
+
+            // Handle submenu item clicks
+            document.querySelectorAll('.submenu-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.stopPropagation();
+
+                    // Remove active class from all nav items
+                    allSecondaryNavItems.forEach(navItem => navItem.classList.remove('active'));
+
+                    // Add active class to clicked submenu item
+                    this.classList.add('active');
+                });
+            });
+
+            // Handle regular menu items (without submenu)
+            const regularMenuItems = document.querySelectorAll('.sidebar-secondary .nav-item:not(.has-submenu):not(.submenu-item)');
+            regularMenuItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.stopPropagation();
+
+                    // Remove active class from all nav items
+                    allSecondaryNavItems.forEach(navItem => navItem.classList.remove('active'));
+
+                    // Add active class to clicked item
+                    this.classList.add('active');
+
+                    // Collapse all submenus
+                    document.querySelectorAll('.submenu-items.expanded').forEach(submenu => {
+                        submenu.classList.remove('expanded');
+                        const parentCaret = submenu.previousElementSibling.querySelector('.submenu-caret');
+                        if (parentCaret) {
+                            parentCaret.classList.remove('fa-caret-down');
+                            parentCaret.classList.add('fa-caret-right');
+                        }
+                    });
+                });
+            });
+
+            // Handle list item clicks
+            const listItems = document.querySelectorAll('.list-item');
+            listItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Remove active class from all list items
+                    listItems.forEach(li => li.classList.remove('active'));
+
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                });
+            });
+
+            // Handle Edit/Save/Cancel buttons in detail header
+            let isEditMode = false;
+            const detailActions = document.querySelector('.detail-actions');
+            const tabNavigation = document.querySelector('.tab-navigation');
+            const formGrid = document.querySelector('.form-grid');
+
+            // Store original field values
+            const fieldData = {
+                name: 'AP_SAP',
+                version: '1.0',
+                label: 'Accounts Payable Interface to SAP ECC6',
+                folder: 'GetStarted',
+                viewName: 'd6c279b65fe79e3912a4579cefb565',
+                dictionaries: '',
+                validityPeriod: '',
+                trigram: '',
+                description: 'Interface for transferring accounts payable transactions from the business application to SAP ECC6 financial system. Handles vendor invoices, credit memos, and payment processing.',
+                creationDate: '05/26/2025 16:16:18',
+                creationUser: 'a',
+                modificationDate: '',
+                modificationUser: ''
+            };
+
+            function toggleEditMode() {
+                isEditMode = !isEditMode;
+
+                if (isEditMode) {
+                    // Switch to Save/Cancel buttons and remove Dependencies tab
+                    detailActions.innerHTML = `
+                        <button class="btn-text-save">Save</button>
+                        <button class="btn-text-cancel">Cancel</button>
+                        <button class="btn-icon-header">
+                            <i class="fa-solid fa-expand"></i>
+                        </button>
+                    `;
+
+                    // Switch to edit mode fields
+                    formGrid.innerHTML = `
+                        <label class="required">Name</label>
+                        <input type="text" class="field-input" value="${fieldData.name}">
+
+                        <label>Version</label>
+                        <input type="text" class="field-input" value="${fieldData.version}">
+
+                        <label>Label</label>
+                        <input type="text" class="field-input" value="${fieldData.label}">
+
+                        <label class="required">Folder</label>
+                        <select class="field-select">
+                            <option selected>GetStarted</option>
+                        </select>
+
+                        <label>View name</label>
+                        <input type="text" class="field-input" value="${fieldData.viewName}">
+
+                        <label>Dictionaries</label>
+                        <input type="text" class="field-input" value="${fieldData.dictionaries}">
+
+                        <label>Validity period</label>
+                        <div class="field-date-group">
+                            <div class="field-date-wrapper">
+                                <input type="text" class="field-date-input" placeholder="Start date">
+                                <button class="btn-calendar"><i class="fa-solid fa-calendar"></i></button>
+                            </div>
+                            <div class="field-date-wrapper">
+                                <input type="text" class="field-date-input" placeholder="End date">
+                                <button class="btn-calendar"><i class="fa-solid fa-calendar"></i></button>
+                            </div>
+                        </div>
+
+                        <label>Trigram</label>
+                        <input type="text" class="field-input" value="${fieldData.trigram}">
+
+                        <label>Description</label>
+                        <textarea class="field-textarea">${fieldData.description}</textarea>
+
+                        <label>Creation Date</label>
+                        <span class="field-value">${fieldData.creationDate}</span>
+
+                        <label>Creation User</label>
+                        <span class="field-value">${fieldData.creationUser}</span>
+
+                        <label>Modification Date</label>
+                        <span class="field-value">${fieldData.modificationDate}</span>
+
+                        <label>Modification User</label>
+                        <span class="field-value">${fieldData.modificationUser}</span>
+                    `;
+
+                    // Reattach event listeners
+                    detailActions.querySelector('.btn-text-save').addEventListener('click', handleSave);
+                    detailActions.querySelector('.btn-text-cancel').addEventListener('click', handleCancel);
+                    detailActions.querySelector('.btn-icon-header').addEventListener('click', toggleFullscreen);
+
+                    // Toggle Notes table to edit mode
+                    toggleNotesEditMode();
+                } else {
+                    // Switch back to Edit button
+                    detailActions.innerHTML = `
+                        <button class="btn-text-edit">Edit</button>
+                        <button class="btn-icon-header">
+                            <i class="fa-solid fa-expand"></i>
+                        </button>
+                    `;
+
+                    // Switch back to read mode
+                    formGrid.innerHTML = `
+                        <label class="required">Name</label>
+                        <span class="field-value">${fieldData.name}</span>
+
+                        <label>Version</label>
+                        <span class="field-value">${fieldData.version}</span>
+
+                        <label>Label</label>
+                        <span class="field-value">${fieldData.label}</span>
+
+                        <label class="required">Folder</label>
+                        <span class="field-value field-link">${fieldData.folder}</span>
+
+                        <label>View name</label>
+                        <span class="field-value">${fieldData.viewName}</span>
+
+                        <label>Dictionaries</label>
+                        <span class="field-value">${fieldData.dictionaries}</span>
+
+                        <label>Validity period</label>
+                        <span class="field-value">${fieldData.validityPeriod}</span>
+
+                        <label>Trigram</label>
+                        <span class="field-value">${fieldData.trigram}</span>
+
+                        <label>Description</label>
+                        <span class="field-value">${fieldData.description}</span>
+
+                        <label>Creation Date</label>
+                        <span class="field-value">${fieldData.creationDate}</span>
+
+                        <label>Creation User</label>
+                        <span class="field-value">${fieldData.creationUser}</span>
+
+                        <label>Modification Date</label>
+                        <span class="field-value">${fieldData.modificationDate}</span>
+
+                        <label>Modification User</label>
+                        <span class="field-value">${fieldData.modificationUser}</span>
+                    `;
+
+                    // Reattach event listeners
+                    detailActions.querySelector('.btn-text-edit').addEventListener('click', toggleEditMode);
+                    detailActions.querySelector('.btn-icon-header').addEventListener('click', toggleFullscreen);
+
+                    // Toggle Notes table to read-only mode
+                    toggleNotesEditMode();
+                }
+            }
+
+            // Edit mode for Notes table
+            function toggleNotesEditMode() {
+                const notesContainer = document.querySelector('.notes-table-container');
+                if (!notesContainer) return;
+
+                if (isEditMode) {
+                    // Edit mode - add toolbar and checkboxes
+                    notesContainer.innerHTML = `
+                        <div class="table-toolbar">
+                            <button class="btn-table-delete">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th class="cell-checkbox"><input type="checkbox"></th>
+                                    <th class="cell-number">#</th>
+                                    <th>Date</th>
+                                    <th>User</th>
+                                    <th>Type</th>
+                                    <th style="width: 50%;">Note</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="cell-checkbox"><input type="checkbox"></td>
+                                    <td class="cell-number">1</td>
+                                    <td><input type="text" class="cell-input" value="11/02/2025 10:30"></td>
+                                    <td><input type="text" class="cell-input" value="fra"></td>
+                                    <td class="cell-non-editable">INFO</td>
+                                    <td><input type="text" class="cell-input" value="Initial interface configuration completed"></td>
+                                </tr>
+                                <tr>
+                                    <td class="cell-checkbox"><input type="checkbox"></td>
+                                    <td class="cell-number">2</td>
+                                    <td><input type="text" class="cell-input" value="11/02/2025 14:15"></td>
+                                    <td><input type="text" class="cell-input" value="fra"></td>
+                                    <td class="cell-non-editable">UPDATE</td>
+                                    <td><input type="text" class="cell-input" value="Modified mapping rules for AP transactions"></td>
+                                </tr>
+                                <tr>
+                                    <td class="cell-checkbox"><input type="checkbox"></td>
+                                    <td class="cell-number">3</td>
+                                    <td><input type="text" class="cell-input" value="11/02/2025 16:45"></td>
+                                    <td><input type="text" class="cell-input" value="admin"></td>
+                                    <td class="cell-non-editable">WARNING</td>
+                                    <td><input type="text" class="cell-input" value="Review required for vendor master data synchronization"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    `;
+                } else {
+                    // Read-only mode
+                    notesContainer.innerHTML = `
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th class="cell-number">#</th>
+                                    <th>Date</th>
+                                    <th>User</th>
+                                    <th>Type</th>
+                                    <th style="width: 50%;">Note</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="cell-number">1</td>
+                                    <td>11/02/2025 10:30</td>
+                                    <td>fra</td>
+                                    <td class="cell-non-editable">INFO</td>
+                                    <td>Initial interface configuration completed</td>
+                                </tr>
+                                <tr>
+                                    <td class="cell-number">2</td>
+                                    <td>11/02/2025 14:15</td>
+                                    <td>fra</td>
+                                    <td class="cell-non-editable">UPDATE</td>
+                                    <td>Modified mapping rules for AP transactions</td>
+                                </tr>
+                                <tr>
+                                    <td class="cell-number">3</td>
+                                    <td>11/02/2025 16:45</td>
+                                    <td>admin</td>
+                                    <td class="cell-non-editable">WARNING</td>
+                                    <td>Review required for vendor master data synchronization</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    `;
+                }
+            }
+
+            function handleSave() {
+                // In a real app, save the form data here
+                // For now, just toggle back to read mode
+                toggleEditMode();
+            }
+
+            function handleCancel() {
+                // Cancel changes and toggle back to read mode
+                toggleEditMode();
+            }
+
+            function toggleFullscreen() {
+                const appContainer = document.querySelector('.app-container');
+                const appHeader = document.querySelector('.app-header');
+                const appContent = document.querySelector('.app-content');
+                const workbenchPanel = document.querySelector('.workbench-panel');
+                const fullscreenBtn = document.querySelector('.btn-icon-header i');
+
+                appContainer.classList.toggle('fullscreen-mode');
+
+                if (appContainer.classList.contains('fullscreen-mode')) {
+                    // Enter fullscreen
+                    appHeader.style.display = 'none';
+                    appContent.style.marginTop = '0';
+                    document.querySelector('.sidebar-primary').style.display = 'none';
+                    document.querySelector('.sidebar-secondary').style.display = 'none';
+                    document.querySelector('.entity-list-panel').style.display = 'none';
+                    workbenchPanel.style.width = '100%';
+                    fullscreenBtn.classList.remove('fa-expand');
+                    fullscreenBtn.classList.add('fa-compress');
+                } else {
+                    // Exit fullscreen
+                    appHeader.style.display = 'flex';
+                    appContent.style.marginTop = '';
+                    document.querySelector('.sidebar-primary').style.display = 'flex';
+                    document.querySelector('.sidebar-secondary').style.display = 'flex';
+                    document.querySelector('.entity-list-panel').style.display = 'flex';
+                    workbenchPanel.style.width = '';
+                    fullscreenBtn.classList.remove('fa-compress');
+                    fullscreenBtn.classList.add('fa-expand');
+                }
+            }
+
+            // Initial event listeners
+            const editBtn = document.querySelector('.btn-text-edit');
+            if (editBtn) {
+                editBtn.addEventListener('click', toggleEditMode);
+            }
+
+            const fullscreenBtn = document.querySelector('.btn-icon-header');
+            if (fullscreenBtn) {
+                fullscreenBtn.addEventListener('click', toggleFullscreen);
+            }
+
+            // Section collapse/expand functionality
+            const sectionHeaders = document.querySelectorAll('.section-header');
+            sectionHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    const content = this.nextElementSibling;
+
+                    // Toggle collapsed class
+                    this.classList.toggle('collapsed');
+                    content.classList.toggle('collapsed');
+                });
+            });
+
+            // Tab switching functionality
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+
+                    // Remove active class from all tabs and contents
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+
+                    // Show corresponding content
+                    const targetContent = document.querySelector(`.tab-content-${tabName}`);
+                    if (targetContent) {
+                        targetContent.classList.add('active');
+                    }
+                });
+            });
+
+            // File Upload Functionality
+            const fileDropZone = document.getElementById('fileDropZone');
+            const fileInput = document.getElementById('fileInput');
+            const browseBtn = document.getElementById('browseBtn');
+            const fileList = document.getElementById('fileList');
+            const fileItems = document.getElementById('fileItems');
+            const clearFilesBtn = document.getElementById('clearFilesBtn');
+            let uploadedFiles = [];
+
+            // Prevent default drag behaviors
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                fileDropZone.addEventListener(eventName, preventDefaults, false);
+                document.body.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            // Highlight drop zone when dragging over it
+            ['dragenter', 'dragover'].forEach(eventName => {
+                fileDropZone.addEventListener(eventName, highlight, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                fileDropZone.addEventListener(eventName, unhighlight, false);
+            });
+
+            function highlight() {
+                fileDropZone.classList.add('drag-over');
+            }
+
+            function unhighlight() {
+                fileDropZone.classList.remove('drag-over');
+            }
+
+            // Handle dropped files
+            fileDropZone.addEventListener('drop', handleDrop, false);
+
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                handleFiles(files);
+            }
+
+            // Handle browse button click
+            browseBtn.addEventListener('click', function() {
+                fileInput.click();
+            });
+
+            // Handle file input change
+            fileInput.addEventListener('change', function() {
+                handleFiles(this.files);
+            });
+
+            // Handle files
+            function handleFiles(files) {
+                const filesArray = Array.from(files);
+                filesArray.forEach(file => {
+                    uploadedFiles.push(file);
+                    addFileToList(file);
+                });
+
+                // Show file list
+                if (uploadedFiles.length > 0) {
+                    fileList.style.display = 'block';
+                }
+            }
+
+            // Add file to list
+            function addFileToList(file) {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+
+                const fileSize = formatFileSize(file.size);
+                const fileIcon = getFileIcon(file.name);
+
+                fileItem.innerHTML = `
+                    <div class="file-item-icon">
+                        <i class="${fileIcon}"></i>
+                    </div>
+                    <div class="file-item-info">
+                        <div class="file-item-name">${file.name}</div>
+                        <div class="file-item-meta">
+                            <span class="file-item-size">${fileSize}</span>
+                            <span class="file-item-date">${new Date().toLocaleDateString()}</span>
+                        </div>
+                    </div>
+                    <button class="btn-remove-file" data-filename="${file.name}">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                `;
+
+                fileItems.appendChild(fileItem);
+
+                // Add remove button listener
+                const removeBtn = fileItem.querySelector('.btn-remove-file');
+                removeBtn.addEventListener('click', function() {
+                    const filename = this.getAttribute('data-filename');
+                    removeFile(filename, fileItem);
+                });
+            }
+
+            // Remove file from list
+            function removeFile(filename, fileItem) {
+                uploadedFiles = uploadedFiles.filter(f => f.name !== filename);
+                fileItem.remove();
+
+                // Hide file list if no files
+                if (uploadedFiles.length === 0) {
+                    fileList.style.display = 'none';
+                }
+            }
+
+            // Clear all files
+            clearFilesBtn.addEventListener('click', function() {
+                uploadedFiles = [];
+                fileItems.innerHTML = '';
+                fileList.style.display = 'none';
+                fileInput.value = '';
+            });
+
+            // Format file size
+            function formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+            }
+
+            // Get file icon based on extension
+            function getFileIcon(filename) {
+                const ext = filename.split('.').pop().toLowerCase();
+                const icons = {
+                    'pdf': 'fa-solid fa-file-pdf',
+                    'doc': 'fa-solid fa-file-word',
+                    'docx': 'fa-solid fa-file-word',
+                    'xls': 'fa-solid fa-file-excel',
+                    'xlsx': 'fa-solid fa-file-excel',
+                    'txt': 'fa-solid fa-file-lines',
+                    'md': 'fa-solid fa-file-lines',
+                    'zip': 'fa-solid fa-file-zipper',
+                    'jpg': 'fa-solid fa-file-image',
+                    'jpeg': 'fa-solid fa-file-image',
+                    'png': 'fa-solid fa-file-image',
+                    'gif': 'fa-solid fa-file-image'
+                };
+                return icons[ext] || 'fa-solid fa-file';
+            }
+
+            // Accounting Internal Policy Documents Data
+            const accountingPolicyDocuments = [
+                { name: 'Revenue Recognition Policy', description: 'Guidelines for recognizing revenue in accordance with IFRS 15 / ASC 606' },
+                { name: 'Expense Accrual Policy', description: 'Procedures for accruing expenses and matching principle application' },
+                { name: 'Fixed Assets Capitalization Policy', description: 'Thresholds and criteria for capitalizing fixed assets vs. expensing' },
+                { name: 'Depreciation and Amortization Policy', description: 'Methods, useful lives, and schedules for asset depreciation' },
+                { name: 'Accounts Receivable and Bad Debt Policy', description: 'Credit terms, collection procedures, and allowance for doubtful accounts' },
+                { name: 'Accounts Payable and Disbursement Policy', description: 'Invoice processing, payment terms, and vendor management procedures' },
+                { name: 'Inventory Valuation Policy', description: 'Inventory costing methods (FIFO, LIFO, Weighted Average) and valuation' },
+                { name: 'Cash Management and Bank Reconciliation Policy', description: 'Cash handling procedures, bank reconciliation frequency and controls' },
+                { name: 'Intercompany Transactions Policy', description: 'Procedures for recording and eliminating intercompany transactions' },
+                { name: 'Foreign Currency Translation Policy', description: 'Exchange rate determination and foreign currency transaction accounting' },
+                { name: 'Lease Accounting Policy', description: 'Classification and accounting for operating vs. finance leases (IFRS 16 / ASC 842)' },
+                { name: 'Provisions and Contingent Liabilities Policy', description: 'Recognition criteria for provisions, warranties, and contingent liabilities' },
+                { name: 'Financial Close Calendar', description: 'Month-end, quarter-end, and year-end close schedules and deadlines' },
+                { name: 'Journal Entry Policy', description: 'Authorization levels, supporting documentation, and approval requirements for journal entries' },
+                { name: 'Cost Allocation and Transfer Pricing Policy', description: 'Methods for allocating overhead costs and intercompany pricing guidelines' },
+                { name: 'Treasury and Investment Policy', description: 'Guidelines for cash investments, hedging, and risk management' },
+                { name: 'Tax Accounting Policy', description: 'Procedures for income tax provisioning, deferred taxes, and tax compliance' },
+                { name: 'Related Party Transactions Policy', description: 'Identification and disclosure requirements for related party transactions' },
+                { name: 'Payroll Accounting Policy', description: 'Payroll processing, employee benefits accounting, and accrual procedures' },
+                { name: 'Grant and Subsidy Accounting Policy', description: 'Recognition and measurement of government grants and subsidies' }
+            ];
+
+            // Handle Accounting Internal Policy submenu click
+            const accountingPolicySubmenu = document.querySelector('.submenu-item[data-tooltip-name="Accounting Internal Policy"]');
+            if (accountingPolicySubmenu) {
+                accountingPolicySubmenu.addEventListener('click', function() {
+                    // Update entity list panel with accounting policy documents
+                    const entityListContent = document.querySelector('.entity-list-content');
+                    const paginationTotal = document.querySelector('.pagination-total');
+
+                    // Clear existing content
+                    entityListContent.innerHTML = '';
+
+                    // Add accounting policy documents
+                    accountingPolicyDocuments.forEach((doc, index) => {
+                        const listItem = document.createElement('div');
+                        listItem.className = 'list-item';
+                        if (index === 0) listItem.classList.add('active');
+
+                        listItem.innerHTML = `
+                            <div class="list-item-details">
+                                <div class="list-item-title">
+                                    <i class="fa-solid fa-book list-item-icon"></i>
+                                    ${doc.name}
+                                </div>
+                                <div class="list-item-subtitle">${doc.description}</div>
+                            </div>
+                        `;
+
+                        entityListContent.appendChild(listItem);
+                    });
+
+                    // Update pagination total
+                    paginationTotal.textContent = `Total : ${accountingPolicyDocuments.length}`;
+
+                    // Add click handlers to list items
+                    const listItems = entityListContent.querySelectorAll('.list-item');
+                    listItems.forEach((item, index) => {
+                        item.addEventListener('click', function() {
+                            listItems.forEach(li => li.classList.remove('active'));
+                            this.classList.add('active');
+
+                            // Update workbench panel with selected document details
+                            updateWorkbenchForPolicy(accountingPolicyDocuments[index]);
+                        });
+                    });
+
+                    // Initialize workbench with first document
+                    updateWorkbenchForPolicy(accountingPolicyDocuments[0]);
+                });
+            }
+
+            // Function to update workbench panel for policy documents
+            function updateWorkbenchForPolicy(policy) {
+                const workbenchPanel = document.querySelector('.workbench-panel');
+
+                workbenchPanel.innerHTML = `
+                    <!-- Entity Detail View -->
+                    <div class="entity-detail">
+                        <!-- Detail Header -->
+                        <div class="detail-header">
+                            <div class="detail-title">
+                                <i class="fa-solid fa-book detail-icon"></i>
+                                <span>${policy.name}</span>
+                            </div>
+                            <div class="detail-actions">
+                                <button class="btn-text-edit">Edit</button>
+                                <button class="btn-icon-header">
+                                    <i class="fa-solid fa-expand"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tab Navigation -->
+                        <div class="tab-navigation">
+                            <button class="tab-btn active" data-tab="general">General</button>
+                            <button class="tab-btn" data-tab="documents">Documents</button>
+                        </div>
+
+                        <!-- Tab Content - General -->
+                        <div class="tab-content tab-content-general active">
+                            <!-- Policy Information Section -->
+                            <div class="detail-section">
+                                <div class="section-header">
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                    <span>Policy Information</span>
+                                </div>
+                                <div class="section-content">
+                                    <div class="form-grid">
+                                        <label class="required">Policy Name</label>
+                                        <span class="field-value">${policy.name}</span>
+
+                                        <label>Category</label>
+                                        <span class="field-value">Accounting Internal Policy</span>
+
+                                        <label>Description</label>
+                                        <span class="field-value">${policy.description}</span>
+
+                                        <label>Version</label>
+                                        <span class="field-value">2.1</span>
+
+                                        <label>Status</label>
+                                        <span class="field-value"><span class="status-badge status-active">Active</span></span>
+
+                                        <label>Effective Date</label>
+                                        <span class="field-value">01/01/2024</span>
+
+                                        <label>Last Review Date</label>
+                                        <span class="field-value">15/10/2024</span>
+
+                                        <label>Next Review Date</label>
+                                        <span class="field-value">31/12/2025</span>
+
+                                        <label>Policy Owner</label>
+                                        <span class="field-value">Chief Financial Officer</span>
+
+                                        <label>Approval Authority</label>
+                                        <span class="field-value">Board of Directors</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Compliance Framework Section -->
+                            <div class="detail-section">
+                                <div class="section-header">
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                    <span>Compliance Framework</span>
+                                </div>
+                                <div class="section-content">
+                                    <div class="form-grid">
+                                        <label>Applicable Standards</label>
+                                        <span class="field-value">IFRS 15, ASC 606, IAS 18</span>
+
+                                        <label>Regulatory Requirements</label>
+                                        <span class="field-value">SOX Section 404, SEC Reporting Rules</span>
+
+                                        <label>GAAP Framework</label>
+                                        <span class="field-value">International Financial Reporting Standards (IFRS)</span>
+
+                                        <label>Local Regulations</label>
+                                        <span class="field-value">French GAAP (PCG), EU Accounting Directive</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Control Environment Section -->
+                            <div class="detail-section">
+                                <div class="section-header">
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                    <span>Control Environment</span>
+                                </div>
+                                <div class="section-content">
+                                    <div class="form-grid">
+                                        <label>Risk Level</label>
+                                        <span class="field-value"><span class="status-badge status-warning">Medium</span></span>
+
+                                        <label>Control Frequency</label>
+                                        <span class="field-value">Monthly</span>
+
+                                        <label>Segregation of Duties</label>
+                                        <span class="field-value">Required</span>
+
+                                        <label>Approval Levels</label>
+                                        <span class="field-value">2-tier approval (Manager + Controller)</span>
+
+                                        <label>Exception Handling</label>
+                                        <span class="field-value">CFO approval required for exceptions</span>
+
+                                        <label>Documentation Requirements</label>
+                                        <span class="field-value">All transactions require supporting documentation</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab Content - Documents -->
+                        <div class="tab-content tab-content-documents">
+                            <div class="documents-container">
+                                <!-- File Upload Drop Zone -->
+                                <div class="file-drop-zone" id="policyFileDropZone">
+                                    <div class="drop-zone-content">
+                                        <i class="fa-solid fa-cloud-arrow-up drop-zone-icon"></i>
+                                        <h3 class="drop-zone-title">Drop documents here</h3>
+                                        <p class="drop-zone-subtitle">or click to browse</p>
+                                        <input type="file" id="policyFileInput" multiple hidden>
+                                        <button class="btn-browse" id="policyBrowseBtn">
+                                            <i class="fa-solid fa-folder-open"></i>
+                                            Browse Files
+                                        </button>
+                                        <p class="drop-zone-hint">Supported formats: PDF, DOC, DOCX, XLS, XLSX, TXT, MD</p>
+                                    </div>
+                                </div>
+
+                                <!-- Existing Policy Files -->
+                                <div class="file-list" style="display: block;">
+                                    <div class="file-list-header">
+                                        <h4>Policy Documents</h4>
+                                    </div>
+                                    <div class="file-items">
+                                        <div class="file-item">
+                                            <div class="file-item-icon">
+                                                <i class="fa-solid fa-file-pdf"></i>
+                                            </div>
+                                            <div class="file-item-info">
+                                                <div class="file-item-name">${policy.name.replace(/ /g, '_')}_v2.1.pdf</div>
+                                                <div class="file-item-meta">
+                                                    <span>2.4 MB</span>
+                                                    <span>•</span>
+                                                    <span>Updated: 15/10/2024</span>
+                                                </div>
+                                            </div>
+                                            <button class="btn-remove-file">
+                                                <i class="fa-solid fa-xmark"></i>
+                                            </button>
+                                        </div>
+                                        <div class="file-item">
+                                            <div class="file-item-icon">
+                                                <i class="fa-solid fa-file-word"></i>
+                                            </div>
+                                            <div class="file-item-info">
+                                                <div class="file-item-name">Policy_Implementation_Guide.docx</div>
+                                                <div class="file-item-meta">
+                                                    <span>856 KB</span>
+                                                    <span>•</span>
+                                                    <span>Updated: 10/10/2024</span>
+                                                </div>
+                                            </div>
+                                            <button class="btn-remove-file">
+                                                <i class="fa-solid fa-xmark"></i>
+                                            </button>
+                                        </div>
+                                        <div class="file-item">
+                                            <div class="file-item-icon">
+                                                <i class="fa-solid fa-file-excel"></i>
+                                            </div>
+                                            <div class="file-item-info">
+                                                <div class="file-item-name">Control_Matrix_and_Testing.xlsx</div>
+                                                <div class="file-item-meta">
+                                                    <span>1.2 MB</span>
+                                                    <span>•</span>
+                                                    <span>Updated: 08/10/2024</span>
+                                                </div>
+                                            </div>
+                                            <button class="btn-remove-file">
+                                                <i class="fa-solid fa-xmark"></i>
+                                            </button>
+                                        </div>
+                                        <div class="file-item">
+                                            <div class="file-item-icon">
+                                                <i class="fa-solid fa-file-lines"></i>
+                                            </div>
+                                            <div class="file-item-info">
+                                                <div class="file-item-name">Training_Materials.pdf</div>
+                                                <div class="file-item-meta">
+                                                    <span>3.1 MB</span>
+                                                    <span>•</span>
+                                                    <span>Updated: 01/09/2024</span>
+                                                </div>
+                                            </div>
+                                            <button class="btn-remove-file">
+                                                <i class="fa-solid fa-xmark"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Re-attach tab switching functionality
+                const tabButtons = workbenchPanel.querySelectorAll('.tab-btn');
+                const tabContents = workbenchPanel.querySelectorAll('.tab-content');
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        const tabName = this.getAttribute('data-tab');
+
+                        // Remove active class from all tabs and content
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+
+                        // Add active class to clicked tab and corresponding content
+                        this.classList.add('active');
+                        const targetContent = workbenchPanel.querySelector('.tab-content-' + tabName);
+                        if (targetContent) {
+                            targetContent.classList.add('active');
+                        }
+                    });
+                });
+
+                // Re-attach section collapse functionality
+                const sectionHeaders = workbenchPanel.querySelectorAll('.section-header');
+                sectionHeaders.forEach(header => {
+                    header.addEventListener('click', function() {
+                        const section = this.parentElement;
+                        section.classList.toggle('collapsed');
+                    });
+                });
+            }
+
+            // Accounting Patterns Data
+            const accountingPatterns = [
+                {
+                    name: 'Sales Transaction - Standard VAT',
+                    description: 'Standard sales transaction with 20% VAT applied',
+                    businessActivity: 'Sales',
+                    standard: 'IFRS',
+                    frequency: 145,
+                    confidence: 84.7,
+                    status: 'Documented',
+                    inputStructure: [
+                        { field: 'eventCode', value: 'SALE', type: 'Fixed' },
+                        { field: 'productCode', value: 'Variable', type: 'Variable' },
+                        { field: 'amount1', value: 'Base Amount', type: 'Amount' },
+                        { field: 'vatRate', value: '0.20', type: 'Rate' },
+                        { field: 'currency', value: 'EUR', type: 'Fixed' }
+                    ],
+                    accountingEntries: [
+                        { account: '411000', accountName: 'Accounts Receivable - Customers', direction: 'Debit', formula: 'Amount1 * (1 + VatRate)', amountType: 'Total with VAT', label: 'Customer Invoice' },
+                        { account: '701000', accountName: 'Sales Revenue', direction: 'Credit', formula: 'Amount1', amountType: 'Net Amount', label: 'Sales Revenue' },
+                        { account: '445710', accountName: 'VAT Collected', direction: 'Credit', formula: 'Amount1 * VatRate', amountType: 'VAT Amount', label: 'VAT on Sales' }
+                    ],
+                    businessRules: [
+                        'VAT rate is always 20% for standard products'
+                    ],
+                    createdBy: 'François',
+                    lastUpdated: '2024-12-15'
+                },
+                {
+                    name: 'Refund Transaction',
+                    description: 'Customer refund with VAT reversal',
+                    businessActivity: 'Refund',
+                    standard: 'VAT',
+                    frequency: 28,
+                    confidence: 92.3,
+                    status: 'Draft',
+                    inputStructure: [
+                        { field: 'eventCode', value: 'REFUND', type: 'Fixed' },
+                        { field: 'originalInvoice', value: 'Variable', type: 'Reference' },
+                        { field: 'refundAmount', value: 'Variable', type: 'Amount' }
+                    ],
+                    accountingEntries: [
+                        { account: '701000', accountName: 'Sales Revenue', direction: 'Debit', formula: 'RefundAmount', amountType: 'Net Amount', label: 'Revenue Reversal' },
+                        { account: '445710', accountName: 'VAT Collected', direction: 'Debit', formula: 'RefundAmount * 0.20', amountType: 'VAT Amount', label: 'VAT Reversal' },
+                        { account: '411000', accountName: 'Accounts Receivable', direction: 'Credit', formula: 'RefundAmount * 1.20', amountType: 'Total', label: 'Customer Credit' }
+                    ],
+                    businessRules: [
+                        'Refunds must reference original invoice',
+                        'VAT reversal applies automatically'
+                    ],
+                    createdBy: 'François',
+                    lastUpdated: '2024-12-10'
+                },
+                {
+                    name: 'Purchase Invoice - EU Supplier',
+                    description: 'EU cross-border purchase with reverse charge VAT',
+                    businessActivity: 'Purchase',
+                    standard: 'IFRS',
+                    frequency: 89,
+                    confidence: 78.5,
+                    status: 'Documented',
+                    inputStructure: [
+                        { field: 'eventCode', value: 'PURCHASE_EU', type: 'Fixed' },
+                        { field: 'supplierVAT', value: 'Variable', type: 'Text' },
+                        { field: 'amount', value: 'Variable', type: 'Amount' }
+                    ],
+                    accountingEntries: [
+                        { account: '601000', accountName: 'Purchases - Raw Materials', direction: 'Debit', formula: 'Amount', amountType: 'Net Amount', label: 'Purchase Cost' },
+                        { account: '445660', accountName: 'VAT Deductible', direction: 'Debit', formula: 'Amount * 0.20', amountType: 'VAT Amount', label: 'Reverse Charge VAT' },
+                        { account: '445710', accountName: 'VAT Collected', direction: 'Credit', formula: 'Amount * 0.20', amountType: 'VAT Amount', label: 'Reverse Charge VAT' },
+                        { account: '401000', accountName: 'Accounts Payable', direction: 'Credit', formula: 'Amount', amountType: 'Net Amount', label: 'Supplier Invoice' }
+                    ],
+                    businessRules: [
+                        'Reverse charge mechanism applies for EU suppliers',
+                        'Supplier VAT number must be validated'
+                    ],
+                    createdBy: 'François',
+                    lastUpdated: '2024-11-28'
+                }
+            ];
+
+            // Handle Accounting Patterns nav item click
+            const accountingPatternsNav = document.querySelector('.nav-item[data-tooltip-name="Accounting Patterns"]');
+            if (accountingPatternsNav) {
+                accountingPatternsNav.addEventListener('click', function() {
+                    // Update entity list panel with accounting patterns
+                    const entityListContent = document.querySelector('.entity-list-content');
+                    const paginationTotal = document.querySelector('.pagination-total');
+
+                    // Clear existing content
+                    entityListContent.innerHTML = '';
+
+                    // Add accounting patterns
+                    accountingPatterns.forEach((pattern, index) => {
+                        const statusClass = pattern.status === 'Documented' ? 'status-active' : 'status-draft';
+                        const listItem = document.createElement('div');
+                        listItem.className = 'list-item';
+                        if (index === 0) listItem.classList.add('active');
+
+                        listItem.innerHTML = `
+                            <div class="list-item-details">
+                                <div class="list-item-title">
+                                    <i class="fa-solid fa-file-invoice list-item-icon"></i>
+                                    ${pattern.name}
+                                    <span class="status-badge ${statusClass}" style="margin-left: 8px; font-size: 10px;">${pattern.status}</span>
+                                </div>
+                                <div class="list-item-subtitle">${pattern.description}</div>
+                                <div class="list-item-meta" style="margin-top: 4px; font-size: 11px; color: #666;">
+                                    <span>${pattern.businessActivity}</span> •
+                                    <span>${pattern.standard}</span> •
+                                    <span>Frequency: ${pattern.frequency} occurrences</span> •
+                                    <span>Confidence: ${pattern.confidence}%</span>
+                                </div>
+                            </div>
+                        `;
+
+                        entityListContent.appendChild(listItem);
+                    });
+
+                    // Update pagination total
+                    paginationTotal.textContent = `Total : ${accountingPatterns.length}`;
+
+                    // Add click handlers to list items
+                    const listItems = entityListContent.querySelectorAll('.list-item');
+                    listItems.forEach((item, index) => {
+                        item.addEventListener('click', function() {
+                            listItems.forEach(li => li.classList.remove('active'));
+                            this.classList.add('active');
+
+                            // Update workbench panel with selected pattern details
+                            updateWorkbenchForPattern(accountingPatterns[index]);
+                        });
+                    });
+
+                    // Initialize workbench with first pattern
+                    updateWorkbenchForPattern(accountingPatterns[0]);
+                });
+            }
+
+            // Function to update workbench panel for accounting patterns
+            function updateWorkbenchForPattern(pattern) {
+                const workbenchPanel = document.querySelector('.workbench-panel');
+
+                const statusClass = pattern.status === 'Documented' ? 'status-active' : 'status-draft';
+
+                workbenchPanel.innerHTML = `
+                    <!-- Entity Detail View -->
+                    <div class="entity-detail">
+                        <!-- Detail Header -->
+                        <div class="detail-header">
+                            <div class="detail-title">
+                                <i class="fa-solid fa-file-invoice detail-icon"></i>
+                                <span>${pattern.name}</span>
+                                <span class="status-badge ${statusClass}" style="margin-left: 12px;">${pattern.status}</span>
+                            </div>
+                            <div class="detail-actions">
+                                <button class="btn-delete" style="background-color: #dc2626; color: white; border: none; padding: 8px 16px; border-radius: 20px; font-family: 'Open Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; margin-right: 8px;">
+                                    <i class="fa-solid fa-trash"></i>
+                                    Delete Pattern
+                                </button>
+                                <button class="btn-export" style="background-color: white; color: #333; border: 1px solid #ccc; padding: 8px 16px; border-radius: 20px; font-family: 'Open Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; margin-right: 8px;">
+                                    Export Pattern
+                                </button>
+                                <button class="btn-primary" style="background-color: var(--primary); color: white; border: none; padding: 8px 16px; border-radius: 20px; font-family: 'Open Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer;">
+                                    <i class="fa-solid fa-edit"></i>
+                                    Edit Pattern
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Pattern Content (no tabs, single scrollable view) -->
+                        <div class="pattern-content" style="flex: 1; overflow-y: auto; padding: 20px; background-color: white;">
+
+                            <!-- Pattern Summary -->
+                            <div class="detail-section">
+                                <div class="section-header">
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                    <span>Pattern Summary</span>
+                                </div>
+                                <div class="section-content">
+                                    <div class="form-grid">
+                                        <label>Pattern Name</label>
+                                        <span class="field-value">${pattern.name}</span>
+
+                                        <label>Description</label>
+                                        <span class="field-value">${pattern.description}</span>
+
+                                        <label>Business Activity</label>
+                                        <span class="field-value">${pattern.businessActivity}</span>
+
+                                        <label>Standard</label>
+                                        <span class="field-value">${pattern.standard}</span>
+
+                                        <label>Frequency</label>
+                                        <span class="field-value">${pattern.frequency} occurrences</span>
+
+                                        <label>Confidence</label>
+                                        <span class="field-value">${pattern.confidence}%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Input Transaction Structure -->
+                            <div class="detail-section">
+                                <div class="section-header">
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                    <span>Input Transaction Structure</span>
+                                </div>
+                                <div class="section-content">
+                                    <table class="data-table" style="width: 100%; margin-top: 12px;">
+                                        <thead>
+                                            <tr style="background-color: #f5f5f5;">
+                                                <th style="padding: 10px; text-align: left; border: 1px solid #e0e0e0; font-weight: 600;">Field Name</th>
+                                                <th style="padding: 10px; text-align: left; border: 1px solid #e0e0e0; font-weight: 600;">Value/Description</th>
+                                                <th style="padding: 10px; text-align: left; border: 1px solid #e0e0e0; font-weight: 600;">Type</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            ${pattern.inputStructure.map((input, index) => {
+                                                const rowBg = index % 2 === 0 ? 'background-color: #ffffff;' : 'background-color: #f9fafb;';
+                                                return `
+                                                <tr style="${rowBg}">
+                                                    <td style="padding: 10px; border: 1px solid #e0e0e0; font-weight: 500;">${input.field}</td>
+                                                    <td style="padding: 10px; border: 1px solid #e0e0e0;">${input.value}</td>
+                                                    <td style="padding: 10px; border: 1px solid #e0e0e0; color: #666;">${input.type}</td>
+                                                </tr>
+                                            `}).join('')}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Accounting Entries -->
+                            <div class="detail-section">
+                                <div class="section-header">
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                    <span>Accounting Entries</span>
+                                </div>
+                                <div class="section-content">
+                                    <table class="data-table" style="width: 100%; margin-top: 12px;">
+                                        <thead>
+                                            <tr style="background-color: #f5f5f5;">
+                                                <th style="padding: 10px; text-align: left; border: 1px solid #e0e0e0; font-weight: 600;">Account</th>
+                                                <th style="padding: 10px; text-align: left; border: 1px solid #e0e0e0; font-weight: 600;">Account Name</th>
+                                                <th style="padding: 10px; text-align: center; border: 1px solid #e0e0e0; font-weight: 600;">Direction</th>
+                                                <th style="padding: 10px; text-align: left; border: 1px solid #e0e0e0; font-weight: 600;">Amount Formula</th>
+                                                <th style="padding: 10px; text-align: left; border: 1px solid #e0e0e0; font-weight: 600;">Amount Type</th>
+                                                <th style="padding: 10px; text-align: left; border: 1px solid #e0e0e0; font-weight: 600;">Label</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            ${pattern.accountingEntries.map((entry, index) => {
+                                                const directionClass = entry.direction === 'Debit' ? 'color: #dc2626; font-weight: 600;' : 'color: #16a34a; font-weight: 600;';
+                                                const rowBg = index % 2 === 0 ? 'background-color: #ffffff;' : 'background-color: #e3f2fd;';
+                                                return `
+                                                <tr style="${rowBg}">
+                                                    <td style="padding: 10px; border: 1px solid #e0e0e0; font-family: 'Courier New', monospace; font-weight: 600;">${entry.account}</td>
+                                                    <td style="padding: 10px; border: 1px solid #e0e0e0;">${entry.accountName}</td>
+                                                    <td style="padding: 10px; border: 1px solid #e0e0e0; text-align: center; ${directionClass}">${entry.direction}</td>
+                                                    <td style="padding: 10px; border: 1px solid #e0e0e0; font-family: 'Courier New', monospace; font-size: 12px;">${entry.formula}</td>
+                                                    <td style="padding: 10px; border: 1px solid #e0e0e0;">${entry.amountType}</td>
+                                                    <td style="padding: 10px; border: 1px solid #e0e0e0; color: #666;">${entry.label}</td>
+                                                </tr>
+                                            `}).join('')}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Business Rules -->
+                            <div class="detail-section">
+                                <div class="section-header">
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                    <span>Business Rules</span>
+                                </div>
+                                <div class="section-content">
+                                    ${pattern.businessRules.map(rule => `
+                                        <div style="display: flex; align-items: flex-start; margin-bottom: 8px; padding: 12px; background-color: #e3f2fd; border-left: 4px solid var(--primary); border-radius: 4px;">
+                                            <i class="fa-solid fa-circle-check" style="color: var(--primary); margin-right: 10px; margin-top: 2px;"></i>
+                                            <span style="flex: 1; color: #333;">${rule}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Metadata -->
+                            <div class="detail-section">
+                                <div class="section-header">
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                    <span>Metadata</span>
+                                </div>
+                                <div class="section-content">
+                                    <div class="form-grid">
+                                        <label>Created By</label>
+                                        <span class="field-value">${pattern.createdBy}</span>
+
+                                        <label>Last Updated</label>
+                                        <span class="field-value">${pattern.lastUpdated}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                `;
+
+                // Re-attach section collapse functionality
+                const sectionHeaders = workbenchPanel.querySelectorAll('.section-header');
+                sectionHeaders.forEach(header => {
+                    header.addEventListener('click', function() {
+                        const section = this.parentElement;
+                        section.classList.toggle('collapsed');
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

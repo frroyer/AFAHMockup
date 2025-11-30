@@ -1,0 +1,14 @@
+{
+  "allowedTools": [
+    "Bash",
+    "Glob",
+    "Grep",
+    "Read",
+    "Edit",
+    "Write",
+    "Task",
+    "WebFetch",
+    "WebSearch",
+    "mcp__playwright__*"
+  ]
+}
